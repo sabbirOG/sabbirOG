@@ -2,7 +2,6 @@
 
 <img src="assets/banner.svg" width="100%" alt="Sabbir Ahmed, product builder in software and AI" />
 
-<img src="assets/ascii-portrait.svg" width="260" alt="Text-character portrait of Sabbir Ahmed" />
 
 <br/>
 
