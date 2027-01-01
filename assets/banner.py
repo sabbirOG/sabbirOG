@@ -132,6 +132,94 @@ smoke = "".join(
     for dx, dy, r in [(-14,-10,9),(10,-16,12),(30,4,8),(-30,12,7)]
 )
 
+# a pixel cannon ship at the bottom fires straight up at an enemy saucer
+SHIP_UP = [
+    "....K....",
+    "...KSK...",
+    "...KSK...",
+    "..KSSSK..",
+    ".KSSWSSK.",
+    "KKSSSSSKK",
+    "K.KKKKK.K",
+]
+SHCOL = {"K": "#0b1020", "S": "#d9e2ec", "W": "#7dd3fc"}
+SS = 4
+PX_, PY_ = 530, 236  # cannon ship position (top-left of sprite)
+cannon = "".join(
+    px(PX_ + c * SS, PY_ + r * SS, SS, SHCOL[ch])
+    for r, row in enumerate(SHIP_UP) for c, ch in enumerate(row) if ch != "."
+)
+ENEMY = [
+    "...GGGGG...",
+    ".GGGGGGGGG.",
+    "GGWWGGGWWGG",
+    "GGGKGGGKGGG",
+    ".GGGGGGGGG.",
+    "..G.G.G.G..",
+]
+ECOL = {"G": "#6ee7a0", "W": "#ffffff", "K": "#0b1020"}
+EX, EY = 520, 44
+enemy = "".join(
+    px(EX + c * SS, EY + r * SS, SS, ECOL[ch])
+    for r, row in enumerate(ENEMY) for c, ch in enumerate(row) if ch != "."
+)
+enemy_burst = "".join(
+    f'<rect class="eboom" x="-3" y="-3" width="6" height="6" fill="{c}" style="--dx:{dx}px;--dy:{dy}px"/>'
+    for dx, dy, c in [(-30,-22,"#fde047"),(-8,-34,"#ff7a1a"),(16,-30,"#fde047"),(34,-12,"#ff7a1a"),(30,14,"#fde047"),(4,26,"#ff7a1a"),(-26,18,"#fde047")]
+)
+bullet = px(PX_ + 4 * SS - 2, PY_ - 12, 4, "#fde047", "bullet")
+fight = (
+    f'<g class="enemy">{enemy}</g>'
+    + f'<g transform="translate({EX + 4 * SS + 2} {EY + 6 * SS})">{enemy_burst}</g>'
+    + cannon + bullet
+)
+
+# 5x7 pixel font for the name and subtitle
+FONT = {
+    "A": ["01110","10001","10001","11111","10001","10001","10001"],
+    "B": ["11110","10001","10001","11110","10001","10001","11110"],
+    "D": ["11110","10001","10001","10001","10001","10001","11110"],
+    "E": ["11111","10000","10000","11110","10000","10000","11111"],
+    "F": ["11111","10000","10000","11110","10000","10000","10000"],
+    "G": ["01110","10001","10000","10111","10001","10001","01111"],
+    "H": ["10001","10001","10001","11111","10001","10001","10001"],
+    "I": ["01110","00100","00100","00100","00100","00100","01110"],
+    "M": ["10001","11011","10101","10101","10001","10001","10001"],
+    "N": ["10001","11001","10101","10011","10001","10001","10001"],
+    "O": ["01110","10001","10001","10001","10001","10001","01110"],
+    "R": ["11110","10001","10001","11110","10100","10010","10001"],
+    "S": ["01111","10000","10000","01110","00001","00001","11110"],
+    "T": ["11111","00100","00100","00100","00100","00100","00100"],
+    "W": ["10001","10001","10001","10101","10101","11011","10001"],
+    " ": ["00000"] * 7,
+}
+
+def pixel_text(text, x, y, block, color, shadow):
+    out, cx = [], x
+    for ch in text:
+        glyph = FONT[ch]
+        for r, row in enumerate(glyph):
+            for c, bit in enumerate(row):
+                if bit == "1":
+                    out.append(px(cx + c * block + block, y + r * block + block, block, shadow))
+                    out.append(px(cx + c * block, y + r * block, block, color))
+        cx += (6 * block) if ch != " " else (3 * block)
+    return "".join(out)
+
+def pixel_logo(x, y, cells_w=16, cells_h=12, block=4, color="#ffffff"):
+    src = Image.open(HERE / "logo.png").convert("RGBA").split()[3]
+    small = src.resize((cells_w, cells_h), Image.BOX)
+    out = []
+    for r in range(cells_h):
+        for c in range(cells_w):
+            if small.getpixel((c, r)) > 110:
+                out.append(px(x + c * block, y + r * block, block, color))
+    return "".join(out)
+
+NAME_SVG = pixel_text("SABBIR AHMED", 64, 112, 7, "#ffffff", "#e8a27c")
+SUB_SVG = pixel_text("SOFTWARE ENGINEER", 66, 186, 3, "#e8a27c", "#7c4a2f")
+LOGO_SVG = pixel_logo(64, 44)
+
 astronauts = ""
 
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Sabbir Ahmed, software engineer. Pixel-art space scene: a rocket hits the Earth and it bursts with lava.">
@@ -155,6 +243,12 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="im
 @keyframes core{{0%,44%{{opacity:0;transform:scale(.3)}}45%{{opacity:1;transform:scale(1.4)}}58%{{opacity:.9;transform:scale(2.2)}}75%,100%{{opacity:0;transform:scale(3)}}}}
 .crack{{animation:crack 6s steps(1,end) infinite;opacity:0}}
 @keyframes crack{{0%,44%{{opacity:0}}45%,88%{{opacity:1}}94%,100%{{opacity:0}}}}
+.bullet{{animation:bullet 6s linear infinite;opacity:0}}
+@keyframes bullet{{0%,4%{{opacity:0;transform:translate(0,0)}}5%{{opacity:1;transform:translate(0,0)}}30%{{opacity:1;transform:translate(0,-176px)}}31%,100%{{opacity:0;transform:translate(0,-176px)}}}}
+.enemy{{animation:enemy 6s steps(1,end) infinite}}
+@keyframes enemy{{0%,31%{{opacity:1}}32%,96%{{opacity:0}}97%,100%{{opacity:1}}}}
+.eboom{{animation:eboom 6s ease-out infinite;opacity:0}}
+@keyframes eboom{{0%,30%{{opacity:0;transform:translate(0,0)}}31%{{opacity:1;transform:translate(0,0)}}44%{{opacity:0;transform:translate(var(--dx),var(--dy))}}100%{{opacity:0}}}}
 .flash{{animation:flash 6s steps(2,end) infinite}}
 @keyframes flash{{0%,44%{{opacity:0}}45%{{opacity:1}}52%,100%{{opacity:0}}}}
 .spark{{animation:spark 6s steps(6,end) infinite}}
@@ -169,6 +263,7 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="im
   <rect width="{W}" height="{H}" fill="url(#sky)"/>
   {stars}
   {galaxy}
+  {fight}
   <g class="earth">{earth}</g>
   <circle class="core" cx="{MX}" cy="{MY}" r="16" fill="{LAVA_HOT}" filter="url(#glow)"/>
   <g transform="translate({IX} {IY})">
@@ -179,9 +274,9 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="im
   </g>
   {ROCKET_SVG}
 </g>
-<image href="data:image/png;base64,{logo_b64}" x="64" y="44" width="46" height="34"/>
-<text x="64" y="140" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="54" fill="#ffffff" letter-spacing="2">SABBIR AHMED</text>
-<text x="66" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="{PEACH}" letter-spacing="6">SOFTWARE ENGINEER</text>
+{LOGO_SVG}
+{NAME_SVG}
+{SUB_SVG}
 </svg>"""
 (HERE / "banner.svg").write_text(svg, encoding="utf-8")
 print("banner written")
