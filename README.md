@@ -11,14 +11,13 @@
 
 <a href="https://www.sabbirahmed.me"><img src="https://img.shields.io/badge/Website-sabbirahmed.me-818CF8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
 <a href="https://www.linkedin.com/in/sabbirgg/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
-<a href="https://github.com/sabbirOG?tab=followers"><img src="https://img.shields.io/github/followers/sabbirOG?style=for-the-badge&logo=github&label=Followers&color=181717" alt="GitHub followers" /></a>
 <img src="https://komarev.com/ghpvc/?username=sabbirOG&style=for-the-badge&color=f472b6&label=VISITORS" alt="Profile visitors" />
 
 </div>
 
 ## 👋 About me
 
-Hi, I'm **Sabbir Ahmed**, a **Software Engineer at Softrover**, leading product development and infrastructure.
+Hi, I'm **Sabbir Ahmed**, a **Software Engineer at Softrover**. I'm leading development and product delivery.
 
 Outside work, I build products and random tools, turn rough ideas into working shapes, and create simulations to explore them.
 
