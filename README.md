@@ -5,7 +5,7 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com/?font=Press+Start+2P&weight=400&size=12&duration=3000&pause=900&color=818CF8&center=true&vCenter=true&width=650&height=45&lines=Turning+ideas+into+products;Exploring+AI+and+software;Founder+%40Softrover%2C;Idea+%E2%86%92+Build+%E2%86%92+Test+%E2%86%92+Improve" alt="Turning ideas into products. Exploring AI and software." />
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=22&duration=3000&pause=900&color=818CF8&center=true&vCenter=true&width=650&height=45&lines=Turning+ideas+into+products;Exploring+AI+and+software;Founder+%40Softrover%2C;Idea+%E2%86%92+Build+%E2%86%92+Test+%E2%86%92+Improve" alt="Turning ideas into products. Exploring AI and software." />
 
 <br/>
 
@@ -15,7 +15,7 @@
 
 </div>
 
-<img src="assets/head-about.svg" height="56" alt="About me" />
+## 👋 About me
 
 Hi, I'm **Sabbir Ahmed**, a **Software Engineer at Softrover**. I'm leading development and product delivery.
 
@@ -25,7 +25,7 @@ Outside work, I build products and random tools, turn rough ideas into working s
 
 ---
 
-<img src="assets/head-tech.svg" height="56" alt="Tech stack" />
+## 🛠️ Tech stack
 
 <div align="center">
 
@@ -92,7 +92,7 @@ Outside work, I build products and random tools, turn rough ideas into working s
 
 </div>
 
-<img src="assets/head-live.svg" height="56" alt="Live activity" />
+## 📊 Live GitHub activity
 
 <div align="center">
 
