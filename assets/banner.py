@@ -1,4 +1,4 @@
-"""Builds assets/banner.svg: a pixel-art space scene that matches the pixel avatar.
+"""Builds assets/banner.svg: pixel-art space scene. A rocket hits the Earth, which cracks and throws lava.
 Run: python assets/banner.py   (needs Pillow for the logo)
 """
 import base64, math, random
@@ -8,9 +8,9 @@ from PIL import Image
 HERE = Path(__file__).parent
 rng = random.Random(7)
 W, H = 1000, 280
-NAVY, PEACH, CREAM, SHADE, HAIR = "#121a2b", "#e8a27c", "#fde7c8", "#c97b5a", "#0d0d10"
+NAVY, PEACH, CREAM = "#121a2b", "#e8a27c", "#fde7c8"
+LAVA, LAVA_HOT, SMOKE = "#ff7a1a", "#fde047", "#d6d3d1"
 
-# white logo, same shape as before
 logo = Image.open(HERE / "logo.png").convert("RGBA")
 white = Image.new("RGBA", logo.size, (255, 255, 255, 0))
 white.putalpha(logo.split()[3])
@@ -24,10 +24,10 @@ def px(x, y, s, fill, cls="", delay=0.0, extra=""):
 
 
 # pixel stars
-stars = []
-for _ in range(90):
-    stars.append(px(rng.randint(0, W // 4) * 4, rng.randint(0, 60) * 4, 4, rng.choice(["#fde7c8", "#e8a27c", "#ffffff"]), "tw", rng.uniform(0, 3)))
-stars = "".join(stars)
+stars = "".join(
+    px(rng.randint(0, W // 4) * 4, rng.randint(0, 60) * 4, 4, rng.choice([CREAM, PEACH, "#ffffff"]), "tw", rng.uniform(0, 3))
+    for _ in range(90)
+)
 
 # pixel galaxy: two spiral arms
 GX, GY = 640, 140
@@ -43,92 +43,141 @@ for arm in range(2):
         gal.append(px(round(x / 4) * 4, round(y / 4) * 4, 4, col, extra=f' opacity="{max(0.25, 0.95 - t * 0.6):.2f}"'))
 galaxy = "".join(gal) + px(GX - 8, GY - 8, 16, CREAM, extra=' opacity=".9"')
 
-# pixel moon (circle made of blocks)
-MX, MY, MR, B = 846, 96, 10, 6  # centre (px) radius (blocks) block size
-moon = []
+# pixel Earth
+MX, MY, MR, B = 846, 96, 10, 6
+OCEAN, OCEAN_D, LAND, LAND_D, DESERT, CLOUD = "#2f6fdb", "#1e4fa8", "#3fae5a", "#2a7d40", "#9a6b3f", "#ffffff"
+LANDS = [(-4, -3, 3), (1, 1, 3), (-5, 4, 2), (4, -5, 2), (5, 4, 2), (-1, -6, 1)]
+CLOUDS = [(-2, -1, 2), (4, 3, 1), (-6, 2, 1), (2, -6, 1)]
+# the Earth breaks into irregular shards (nearest-seed regions of the disk)
+IX, IY = MX - MR * B - 4, MY  # impact point on the left edge
+seeds = []
+while len(seeds) < 11:
+    sx, sy = rng.uniform(-MR, MR), rng.uniform(-MR, MR)
+    if sx * sx + sy * sy < (MR - 1) ** 2:
+        seeds.append((sx, sy))
+shard_px = [[] for _ in seeds]
 for j in range(-MR, MR + 1):
     for i in range(-MR, MR + 1):
-        if i * i + j * j <= MR * MR:
-            shade = CREAM if (i + j) < 2 else (PEACH if (i + j) < 9 else SHADE)
-            moon.append(px(MX + i * B - B / 2, MY + j * B - B / 2, B, shade))
-for cx, cy, r in [(-3, -2, 2), (3, 2, 1), (-1, 4, 1)]:
-    for j in range(-r, r + 1):
-        for i in range(-r, r + 1):
-            if i * i + j * j <= r * r:
-                moon.append(px(MX + (cx + i) * B - B / 2, MY + (cy + j) * B - B / 2, B, "#b06a4a", extra=' opacity=".6"'))
-moon = "".join(moon)
+        if i * i + j * j > MR * MR:
+            continue
+        k = min(range(len(seeds)), key=lambda n: (seeds[n][0] - i) ** 2 + (seeds[n][1] - j) ** 2)
+        edge = (i * i + j * j) > (MR - 1.5) ** 2
+        col = OCEAN_D if edge else OCEAN
+        for lx, ly, lr in LANDS:
+            if (i - lx) ** 2 + (j - ly) ** 2 <= lr * lr:
+                col = DESERT if (i + j) % 5 == 0 else (LAND_D if edge else LAND)
+        for cx, cy, cr in CLOUDS:
+            if (i - cx) ** 2 + (j - cy) ** 2 <= cr * cr:
+                col = CLOUD
+        shard_px[k].append(px(MX + i * B - B / 2, MY + j * B - B / 2, B, col))
+parts = []
+for k, cells in enumerate(shard_px):
+    if not cells:
+        continue
+    sx, sy = seeds[k]
+    cxp, cyp = MX + sx * B, MY + sy * B
+    dx, dy = cxp - IX, cyp - IY
+    d = math.hypot(dx, dy) or 1
+    push = rng.uniform(46, 78)
+    tx, ty = dx / d * push + rng.uniform(-8, 8), dy / d * push + rng.uniform(-8, 8)
+    rot = rng.uniform(-40, 40)
+    parts.append(f'<g class="shard" style="--tx:{tx:.1f}px;--ty:{ty:.1f}px;--rot:{rot:.1f}deg">' + "".join(cells) + "</g>")
+earth = "".join(parts)
 
-# pixel astronaut sprite (11 x 11 blocks)
-SPRITE = [
-    "...WWWWW...",
-    "..WWVVVWW..",
-    "..WVVVVVW..",
-    "..WWVVVWW..",
-    "...WWWWW...",
-    "..BSSOSSB..",
-    ".BBSSOSSBB.",
-    ".BSSSSSSSB.",
-    "..SS...SS..",
-    "..SS...SS..",
-    ".SSS...SSS.",
+# glowing cracks across the Earth, visible after impact
+cracks = (
+    f'<path class="crack" d="M{MX - 30} {MY - 20} L{MX - 12} {MY - 6} L{MX - 22} {MY + 8} L{MX - 4} {MY + 18} L{MX - 14} {MY + 34}" '
+    f'fill="none" stroke="{LAVA}" stroke-width="3" stroke-linejoin="miter" filter="url(#glow)"/>'
+    f'<path class="crack" d="M{MX + 6} {MY - 26} L{MX + 14} {MY - 10} L{MX + 4} {MY + 2} L{MX + 18} {MY + 14} L{MX + 8} {MY + 30}" '
+    f'fill="none" stroke="{LAVA_HOT}" stroke-width="2" stroke-linejoin="miter" filter="url(#glow)"/>'
+)
+
+# pixel rocket (nose to the right), 12 x 8 blocks of 4px
+ROCKET = [
+    "....KK......",
+    "...KWWK.....",
+    "..KWWWWKKKK.",
+    "KKWWRWWWWWWK",
+    "KKWWWWWWWWWK",
+    "..KWWWWKKKK.",
+    "...KWWK.....",
+    "....KK......",
 ]
-COL = {"W": "#f5f5f5", "V": "#1e2a44", "S": "#d9e2ec", "B": "#7d8ba6", "O": PEACH}
+RCOL = {"K": "#0b1020", "W": "#e5e7eb", "R": "#ef4444"}
+RS = 4
+rocket_cells = []
+for r, row in enumerate(ROCKET):
+    for c, ch in enumerate(row):
+        if ch != ".":
+            rocket_cells.append(px(c * RS, r * RS, RS, RCOL[ch]))
+# flame trail behind the rocket (left side)
+flame = px(-8, 12, 8, LAVA, "flame") + px(-16, 16, 8, LAVA_HOT, "flame", 0.1) + px(-8, 20, 8, LAVA, "flame", 0.2)
+ROCKET_SVG = f'<g class="rocket">{flame}{"".join(rocket_cells)}</g>'
 
-
-def astronaut(x, y, s, delay, dur, flip):
-    cells = []
-    for r, row in enumerate(SPRITE):
-        for c, ch in enumerate(row):
-            if ch != ".":
-                cx = (c if flip > 0 else len(row) - 1 - c)
-                cells.append(px(cx * s, r * s, s, COL[ch]))
-    return (
-        f'<g transform="translate({x} {y})"><g class="float" style="animation-delay:{delay}s;animation-duration:{dur}s">'
-        + "".join(cells) + "</g></g>"
-    )
-
-
-astronauts = astronaut(420, 30, 4, 0, 9, 1) + astronaut(540, 190, 3, 2.5, 12, -1)
-
-# pixel UFO (flies into the moon)
-UFO = (
-    px(-10, -6, 4, "#fde7c8") + px(-6, -10, 4, "#e8a27c") + px(2, -10, 4, "#e8a27c") + px(-2, -14, 4, "#fde7c8")
-    + px(-22, -2, 4, "#7d8ba6") + px(-18, -2, 4, "#d9e2ec") + px(-14, -2, 4, "#d9e2ec") + px(-10, -2, 4, "#d9e2ec")
-    + px(-6, -2, 4, "#d9e2ec") + px(-2, -2, 4, "#d9e2ec") + px(2, -2, 4, "#d9e2ec") + px(6, -2, 4, "#d9e2ec")
-    + px(10, -2, 4, "#d9e2ec") + px(14, -2, 4, "#7d8ba6") + px(-14, 2, 4, PEACH) + px(-2, 2, 4, PEACH) + px(10, 2, 4, PEACH)
-)
+# impact burst and lava that falls back down
+IX, IY = MX - MR * B - 4, MY  # left edge of the Earth
 burst = "".join(
-    f'<rect class="spark" x="-2" y="-2" width="4" height="4" fill="{c}" style="--dx:{dx}px;--dy:{dy}px"/>'
-    for dx, dy, c in [(-40,-30,PEACH),(-12,-44,CREAM),(16,-40,PEACH),(40,-20,CREAM),(46,8,PEACH),(28,30,CREAM),(-4,36,PEACH),(-36,26,CREAM),(-50,-4,PEACH),(-20,-22,CREAM)]
+    f'<rect class="spark" x="-3" y="-3" width="6" height="6" fill="{c}" style="--dx:{dx}px;--dy:{dy}px"/>'
+    for dx, dy, c in [(-44,-36,LAVA),(-16,-52,LAVA_HOT),(18,-48,LAVA),(46,-22,LAVA_HOT),(54,10,LAVA),(30,40,LAVA_HOT),(-6,50,LAVA),(-40,34,LAVA_HOT),(-58,-6,LAVA),(-26,-22,LAVA_HOT)]
+)
+lava = "".join(
+    f'<rect class="lava" x="-3" y="-3" width="6" height="6" fill="{c}" style="--dx:{dx}px;--dy:{dy}px;--fall:{fall}px"/>'
+    for dx, dy, fall, c in [
+        (-30,-20,110,LAVA),(-10,-36,140,LAVA_HOT),(14,-30,120,LAVA),(34,-10,100,LAVA_HOT),(44,10,130,LAVA),
+        (-44,4,95,LAVA_HOT),(6,-52,160,LAVA),(26,-44,150,LAVA_HOT),(-20,24,120,LAVA),(38,30,110,LAVA_HOT),
+    ]
+)
+smoke = "".join(
+    f'<circle class="smoke" cx="{dx}" cy="{dy}" r="{r}" fill="{SMOKE}" style="--dx:{dx}px;--dy:{dy}px"/>'
+    for dx, dy, r in [(-14,-10,9),(10,-16,12),(30,4,8),(-30,12,7)]
 )
 
-svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Sabbir Ahmed, software engineer. Pixel-art space scene: a UFO crashes into the moon.">
+astronauts = ""
+
+svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Sabbir Ahmed, software engineer. Pixel-art space scene: a rocket hits the Earth and it bursts with lava.">
 <defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="{NAVY}"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <clipPath id="frame"><rect width="{W}" height="{H}" rx="14"/></clipPath>
 </defs>
 <style>
 .tw{{animation:tw 3s steps(2,end) infinite}}
 @keyframes tw{{0%,100%{{opacity:.25}}50%{{opacity:1}}}}
-.float{{animation:float 9s ease-in-out infinite alternate}}
-@keyframes float{{from{{transform:translate(-10px,6px)}}to{{transform:translate(12px,-8px)}}}}
-.ufo{{animation:fly 6s steps(14,end) infinite}}
-@keyframes fly{{0%{{transform:translate(-60px,40px);opacity:0}}2%{{opacity:1}}44%{{transform:translate({MX - 52}px,{MY}px);opacity:1}}45%,100%{{transform:translate({MX - 52}px,{MY}px);opacity:0}}}}
+.rocket{{animation:fly 6s cubic-bezier(.55,0,.9,.5) infinite}}
+@keyframes fly{{0%{{transform:translate(-80px,20px);opacity:0}}3%{{opacity:1}}44%{{transform:translate({IX - 50}px,{MY - 16}px);opacity:1}}45%,100%{{transform:translate({IX - 50}px,{MY - 16}px);opacity:0}}}}
+.flame{{animation:flick .2s steps(2,end) infinite}}
+@keyframes flick{{0%{{opacity:1}}50%{{opacity:.4}}100%{{opacity:1}}}}
+.earth{{animation:shake 6s steps(1,end) infinite}}
+@keyframes shake{{0%,43%{{transform:translate(0,0)}}44%{{transform:translate(-5px,3px)}}45%{{transform:translate(5px,-4px)}}46%{{transform:translate(-4px,4px)}}47%,100%{{transform:translate(0,0)}}}}
+.shard{{transform-box:fill-box;transform-origin:center;animation:shard 6s ease-out infinite}}
+@keyframes shard{{0%,44%{{transform:translate(0,0) rotate(0);opacity:1}}45%{{transform:translate(calc(var(--tx)*.06),calc(var(--ty)*.06)) rotate(calc(var(--rot)*.08))}}62%,90%{{transform:translate(var(--tx),var(--ty)) rotate(var(--rot));opacity:1}}93%,100%{{transform:translate(var(--tx),var(--ty)) rotate(var(--rot));opacity:0}}}}
+.core{{animation:core 6s ease-out infinite;opacity:0}}
+@keyframes core{{0%,44%{{opacity:0;transform:scale(.3)}}45%{{opacity:1;transform:scale(1.4)}}58%{{opacity:.9;transform:scale(2.2)}}75%,100%{{opacity:0;transform:scale(3)}}}}
+.crack{{animation:crack 6s steps(1,end) infinite;opacity:0}}
+@keyframes crack{{0%,44%{{opacity:0}}45%,88%{{opacity:1}}94%,100%{{opacity:0}}}}
 .flash{{animation:flash 6s steps(2,end) infinite}}
 @keyframes flash{{0%,44%{{opacity:0}}45%{{opacity:1}}52%,100%{{opacity:0}}}}
 .spark{{animation:spark 6s steps(6,end) infinite}}
-@keyframes spark{{0%,44%{{opacity:0;transform:translate(0,0)}}45%{{opacity:1;transform:translate(0,0)}}62%{{opacity:0;transform:translate(var(--dx),var(--dy))}}100%{{opacity:0}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.ufo,.flash,.spark{{opacity:0}}}}
+@keyframes spark{{0%,44%{{opacity:0;transform:translate(0,0)}}45%{{opacity:1;transform:translate(0,0)}}60%{{opacity:0;transform:translate(var(--dx),var(--dy))}}100%{{opacity:0}}}}
+.lava{{animation:lava 6s ease-in infinite;opacity:0}}
+@keyframes lava{{0%,44%{{opacity:0;transform:translate(0,0)}}45%{{opacity:1;transform:translate(0,0)}}60%{{opacity:1;transform:translate(var(--dx),var(--dy))}}88%{{opacity:.9;transform:translate(var(--dx),var(--fall))}}94%,100%{{opacity:0;transform:translate(var(--dx),var(--fall))}}}}
+.smoke{{animation:smoke 6s ease-out infinite;opacity:0}}
+@keyframes smoke{{0%,45%{{opacity:0;transform:translate(0,0) scale(.5)}}50%{{opacity:.7}}90%{{opacity:0;transform:translate(var(--dx),var(--dy)) scale(2.5)}}100%{{opacity:0}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.rocket,.flash,.spark,.lava,.smoke,.crack{{opacity:0}}}}
 </style>
 <g clip-path="url(#frame)" shape-rendering="crispEdges">
   <rect width="{W}" height="{H}" fill="url(#sky)"/>
   {stars}
   {galaxy}
-  {moon}
-  {astronauts}
-  <g transform="translate({MX - 52} {MY})"><g class="flash">{px(-26, -20, 48, PEACH, extra=' opacity=".35"')}</g></g>
-  <g transform="translate({MX - 52} {MY})">{burst}</g>
-  <g class="ufo">{UFO}</g>
+  <g class="earth">{earth}</g>
+  <circle class="core" cx="{MX}" cy="{MY}" r="16" fill="{LAVA_HOT}" filter="url(#glow)"/>
+  <g transform="translate({IX} {IY})">
+    <circle class="flash" cx="0" cy="0" r="26" fill="#fff" opacity="0"/>
+    {smoke}
+    {burst}
+    {lava}
+  </g>
+  {ROCKET_SVG}
 </g>
 <image href="data:image/png;base64,{logo_b64}" x="64" y="44" width="46" height="34"/>
 <text x="64" y="140" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="54" fill="#ffffff" letter-spacing="2">SABBIR AHMED</text>
