@@ -5,17 +5,17 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=22&duration=3000&pause=900&color=818CF8&center=true&vCenter=true&width=650&height=45&lines=Turning+ideas+into+products;Exploring+AI+and+software;Founder+%40Softrover%2C;Idea+%E2%86%92+Build+%E2%86%92+Test+%E2%86%92+Improve" alt="Turning ideas into products. Exploring AI and software." />
+<img src="https://readme-typing-svg.demolab.com/?font=Press+Start+2P&weight=400&size=12&duration=3000&pause=900&color=818CF8&center=true&vCenter=true&width=650&height=45&lines=Turning+ideas+into+products;Exploring+AI+and+software;Founder+%40Softrover%2C;Idea+%E2%86%92+Build+%E2%86%92+Test+%E2%86%92+Improve" alt="Turning ideas into products. Exploring AI and software." />
 
 <br/>
 
-<a href="https://www.sabbirahmed.me"><img src="https://img.shields.io/badge/Website-sabbirahmed.me-818CF8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
-<a href="https://www.linkedin.com/in/sabbirgg/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
+<a href="https://www.sabbirahmed.me"><img src="assets/btn-website.svg" height="60" alt="Website: sabbirahmed.me" /></a>
+<a href="https://www.linkedin.com/in/sabbirgg/"><img src="assets/btn-linkedin.svg" height="60" alt="LinkedIn" /></a>
 <img src="https://komarev.com/ghpvc/?username=sabbirOG&style=for-the-badge&color=f472b6&label=VISITORS" alt="Profile visitors" />
 
 </div>
 
-## 👋 About me
+<img src="assets/head-about.svg" height="56" alt="About me" />
 
 Hi, I'm **Sabbir Ahmed**, a **Software Engineer at Softrover**. I'm leading development and product delivery.
 
@@ -25,7 +25,7 @@ Outside work, I build products and random tools, turn rough ideas into working s
 
 ---
 
-## 🛠️ Tech stack
+<img src="assets/head-tech.svg" height="56" alt="Tech stack" />
 
 <div align="center">
 
@@ -92,7 +92,7 @@ Outside work, I build products and random tools, turn rough ideas into working s
 
 </div>
 
-## 📊 Live GitHub activity
+<img src="assets/head-live.svg" height="56" alt="Live activity" />
 
 <div align="center">
 
@@ -101,7 +101,6 @@ Outside work, I build products and random tools, turn rough ideas into working s
 
 
 
-<img src="assets/invaders.svg" width="62%" alt="Space invaders shooting out the letters of SABBIR from a contribution grid" />
 
 
 </div>
