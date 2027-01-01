@@ -11,7 +11,7 @@ CW = 5.4           # width of one character cell, px
 LH = 6.2           # line height, px (tight rows, so the circle stays round)
 RAMP = " .:-=+*01#@"  # dark to bright
 
-img = ImageOps.grayscale(Image.open(HERE / "avatar.jpg"))
+img = ImageOps.grayscale(Image.open(HERE / "full-photo.jpg"))
 img = ImageOps.autocontrast(img, cutoff=0.5).filter(ImageFilter.UnsharpMask(3, 80, 2))
 rows = round(COLS * img.height / img.width * 0.5)  # characters are about twice as tall as wide
 img = img.resize((COLS, rows), Image.LANCZOS)
