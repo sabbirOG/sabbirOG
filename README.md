@@ -50,10 +50,6 @@ Outside work, I build products and random tools, turn rough ideas into working s
 
 
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sabbirOG/sabbirOG/output/snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/sabbirOG/sabbirOG/output/snake.svg" width="100%" alt="Snake eating my contribution graph" />
-</picture>
 
 <img src="assets/invaders.svg" width="62%" alt="Space invaders shooting out the letters of SABBIR from a contribution grid" />
 
