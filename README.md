@@ -64,6 +64,5 @@ Outside work, I build products and random tools, turn rough ideas into working s
 
 <img src="assets/invaders.svg" width="62%" alt="Space invaders shooting out the letters of SABBIR from a contribution grid" />
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=110&section=footer" width="100%" alt="" />
 
 </div>
