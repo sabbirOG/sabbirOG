@@ -36,11 +36,22 @@ Outside work, I build products and random tools, turn rough ideas into working s
 
 ## 🚀 Featured projects
 
-| Project | What it does | Last commit |
-| --- | --- | --- |
-| [**LinkUIU**](https://github.com/sabbirOG/LinkUIU) | Alumni networking for UIU students and graduates | <img src="https://img.shields.io/github/last-commit/sabbirOG/LinkUIU?style=flat-square&color=818CF8&label=" alt="LinkUIU last commit" /> |
-| [**OrangeRoute**](https://github.com/sabbirOG/Orange-Route) | Real-time shuttle tracking for students | <img src="https://img.shields.io/github/last-commit/sabbirOG/Orange-Route?style=flat-square&color=818CF8&label=" alt="OrangeRoute last commit" /> |
-| [**PawConnect**](https://github.com/sabbirOG/PawConnect) | Pet adoption, vet bookings and community | <img src="https://img.shields.io/github/last-commit/sabbirOG/PawConnect?style=flat-square&color=818CF8&label=" alt="PawConnect last commit" /> |
+<div align="center">
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://github.com/sabbirOG/LinkUIU"><img src="assets/cards/linkuiu.svg" width="100%" alt="LinkUIU project card" /></a></td>
+    <td width="33%"><a href="https://github.com/sabbirOG/Orange-Route"><img src="assets/cards/orangeroute.svg" width="100%" alt="OrangeRoute project card" /></a></td>
+    <td width="33%"><a href="https://github.com/sabbirOG/PawConnect"><img src="assets/cards/pawconnect.svg" width="100%" alt="PawConnect project card" /></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://github.com/sabbirOG/Unote"><img src="assets/cards/unote.svg" width="100%" alt="Unote project card" /></a></td>
+    <td width="33%"><a href="https://github.com/sabbirOG/ogapp"><img src="assets/cards/ogapp.svg" width="100%" alt="ogapp project card" /></a></td>
+    <td width="33%"><a href="https://github.com/sabbirOG/perahinUIU"><img src="assets/cards/perahinuiu.svg" width="100%" alt="perahinUIU project card" /></a></td>
+  </tr>
+</table>
+
+</div>
 
 ## 📊 Live GitHub activity
 
