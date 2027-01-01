@@ -34,25 +34,6 @@ Outside work, I build products and random tools, turn rough ideas into working s
 
 </div>
 
-## 🚀 Featured projects
-
-<div align="center">
-
-<table>
-  <tr>
-    <td width="33%"><a href="https://github.com/sabbirOG/LinkUIU"><img src="assets/cards/linkuiu.svg" width="100%" alt="LinkUIU project card" /></a></td>
-    <td width="33%"><a href="https://github.com/sabbirOG/Orange-Route"><img src="assets/cards/orangeroute.svg" width="100%" alt="OrangeRoute project card" /></a></td>
-    <td width="33%"><a href="https://github.com/sabbirOG/PawConnect"><img src="assets/cards/pawconnect.svg" width="100%" alt="PawConnect project card" /></a></td>
-  </tr>
-  <tr>
-    <td width="33%"><a href="https://github.com/sabbirOG/Unote"><img src="assets/cards/unote.svg" width="100%" alt="Unote project card" /></a></td>
-    <td width="33%"><a href="https://github.com/sabbirOG/ogapp"><img src="assets/cards/ogapp.svg" width="100%" alt="ogapp project card" /></a></td>
-    <td width="33%"><a href="https://github.com/sabbirOG/perahinUIU"><img src="assets/cards/perahinuiu.svg" width="100%" alt="perahinUIU project card" /></a></td>
-  </tr>
-</table>
-
-</div>
-
 ## 📊 Live GitHub activity
 
 <div align="center">
