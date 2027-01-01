@@ -5,7 +5,7 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=22&duration=3000&pause=900&color=818CF8&center=true&vCenter=true&width=650&height=45&lines=Turning+ideas+into+products;Exploring+AI+and+software;Building+from+Dhaka%2C+Bangladesh;Idea+%E2%86%92+Build+%E2%86%92+Test+%E2%86%92+Improve" alt="Turning ideas into products. Exploring AI and software." />
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=22&duration=3000&pause=900&color=818CF8&center=true&vCenter=true&width=650&height=45&lines=Turning+ideas+into+products;Exploring+AI+and+software;Founder+%40Softrover%2C;Idea+%E2%86%92+Build+%E2%86%92+Test+%E2%86%92+Improve" alt="Turning ideas into products. Exploring AI and software." />
 
 <br/>
 
