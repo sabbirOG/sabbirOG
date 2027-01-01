@@ -18,7 +18,7 @@
 
 ## 👋 About me
 
-Hi, I'm **Sabbir Ahmed**, a **Software Engineer at Softrover**. I lead product development and infrastructure work, building SaaS products from idea to production.
+Hi, I'm **Sabbir Ahmed**, a **Software Engineer at Softrover**, leading product development and infrastructure.
 
 Outside work, I build products and random tools, turn rough ideas into working shapes, and create simulations to explore them.
 
