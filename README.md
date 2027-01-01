@@ -46,8 +46,6 @@ I'm a **product-minded developer** working where **software, artificial intellig
 
 <img src="https://streak-stats.demolab.com/?user=sabbirOG&theme=tokyonight&hide_border=true" width="80%" alt="Contribution streak" />
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=sabbirOG&theme=tokyonight" width="40%" alt="GitHub stats" />
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=sabbirOG&theme=tokyonight" width="40%" alt="Repositories per language" />
 
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=sabbirOG&theme=tokyo-night&hide_border=true&area=true" width="100%" alt="Contribution activity graph" />
 
@@ -55,6 +53,8 @@ I'm a **product-minded developer** working where **software, artificial intellig
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sabbirOG/sabbirOG/output/snake-dark.svg" />
   <img src="https://raw.githubusercontent.com/sabbirOG/sabbirOG/output/snake.svg" width="100%" alt="Snake eating my contribution graph" />
 </picture>
+
+<img src="assets/invaders.svg" width="100%" alt="Space invaders shooting out the letters of SABBIR from a contribution grid" />
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=110&section=footer" width="100%" alt="" />
 
