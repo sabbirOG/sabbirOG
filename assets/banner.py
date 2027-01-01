@@ -132,7 +132,11 @@ smoke = "".join(
     for dx, dy, r in [(-14,-10,9),(10,-16,12),(30,4,8),(-30,12,7)]
 )
 
-# a pixel cannon ship at the bottom fires straight up at an enemy saucer
+# green block grid (like the GitHub shooter): a cannon ship at the bottom shoots each column up
+COLX = [470, 500, 530, 560, 590]   # column centres
+ROWY = [40, 56, 72, 88, 104]       # block rows
+BLOCK = 12
+GREEN = "#39d353"
 SHIP_UP = [
     "....K....",
     "...KSK...",
@@ -144,35 +148,18 @@ SHIP_UP = [
 ]
 SHCOL = {"K": "#0b1020", "S": "#d9e2ec", "W": "#7dd3fc"}
 SS = 4
-PX_, PY_ = 530, 236  # cannon ship position (top-left of sprite)
-cannon = "".join(
-    px(PX_ + c * SS, PY_ + r * SS, SS, SHCOL[ch])
-    for r, row in enumerate(SHIP_UP) for c, ch in enumerate(row) if ch != "."
+ship_cells = "".join(
+    px(c * SS, r * SS, SS, SHCOL[ch]) for r, row in enumerate(SHIP_UP) for c, ch in enumerate(row) if ch != "."
 )
-ENEMY = [
-    "...GGGGG...",
-    ".GGGGGGGGG.",
-    "GGWWGGGWWGG",
-    "GGGKGGGKGGG",
-    ".GGGGGGGGG.",
-    "..G.G.G.G..",
-]
-ECOL = {"G": "#6ee7a0", "W": "#ffffff", "K": "#0b1020"}
-EX, EY = 520, 44
-enemy = "".join(
-    px(EX + c * SS, EY + r * SS, SS, ECOL[ch])
-    for r, row in enumerate(ENEMY) for c, ch in enumerate(row) if ch != "."
+cannon = f'<g transform="translate(0 232)"><g class="cannon">{ship_cells}</g></g>'
+blocks = []
+for ci, cx in enumerate(COLX):
+    for ry in ROWY:
+        blocks.append(f'<rect class="kill{ci}" x="{cx - BLOCK // 2}" y="{ry}" width="{BLOCK}" height="{BLOCK}" rx="2" fill="{GREEN}"/>')
+shots = "".join(
+    f'<rect class="shot{ci}" x="{cx - 2}" y="226" width="4" height="10" fill="#fde047"/>' for ci, cx in enumerate(COLX)
 )
-enemy_burst = "".join(
-    f'<rect class="eboom" x="-3" y="-3" width="6" height="6" fill="{c}" style="--dx:{dx}px;--dy:{dy}px"/>'
-    for dx, dy, c in [(-30,-22,"#fde047"),(-8,-34,"#ff7a1a"),(16,-30,"#fde047"),(34,-12,"#ff7a1a"),(30,14,"#fde047"),(4,26,"#ff7a1a"),(-26,18,"#fde047")]
-)
-bullet = px(PX_ + 4 * SS - 2, PY_ - 12, 4, "#fde047", "bullet")
-fight = (
-    f'<g class="enemy">{enemy}</g>'
-    + f'<g transform="translate({EX + 4 * SS + 2} {EY + 6 * SS})">{enemy_burst}</g>'
-    + cannon + bullet
-)
+fight = ""  # block shooter removed
 
 # 5x7 pixel font for the name and subtitle
 FONT = {
@@ -249,6 +236,28 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="im
 @keyframes enemy{{0%,31%{{opacity:1}}32%,96%{{opacity:0}}97%,100%{{opacity:1}}}}
 .eboom{{animation:eboom 6s ease-out infinite;opacity:0}}
 @keyframes eboom{{0%,30%{{opacity:0;transform:translate(0,0)}}31%{{opacity:1;transform:translate(0,0)}}44%{{opacity:0;transform:translate(var(--dx),var(--dy))}}100%{{opacity:0}}}}
+.kill0{{animation:kill0 6s steps(1,end) infinite}}
+@keyframes kill0{{0%,15%{{opacity:1}}16%,92%{{opacity:0}}93%,100%{{opacity:1}}}}
+.shot0{{animation:shot0 6s linear infinite;opacity:0}}
+@keyframes shot0{{0%,10%{{opacity:0;transform:translate(0,0)}}10.2%{{opacity:1;transform:translate(0,0)}}15%{{opacity:1;transform:translate(0,-196px)}}15.2%,100%{{opacity:0;transform:translate(0,-196px)}}}}
+.kill1{{animation:kill1 6s steps(1,end) infinite}}
+@keyframes kill1{{0%,30%{{opacity:1}}31%,92%{{opacity:0}}93%,100%{{opacity:1}}}}
+.shot1{{animation:shot1 6s linear infinite;opacity:0}}
+@keyframes shot1{{0%,25%{{opacity:0;transform:translate(0,0)}}25.2%{{opacity:1;transform:translate(0,0)}}30%{{opacity:1;transform:translate(0,-196px)}}30.2%,100%{{opacity:0;transform:translate(0,-196px)}}}}
+.kill2{{animation:kill2 6s steps(1,end) infinite}}
+@keyframes kill2{{0%,45%{{opacity:1}}46%,92%{{opacity:0}}93%,100%{{opacity:1}}}}
+.shot2{{animation:shot2 6s linear infinite;opacity:0}}
+@keyframes shot2{{0%,40%{{opacity:0;transform:translate(0,0)}}40.2%{{opacity:1;transform:translate(0,0)}}45%{{opacity:1;transform:translate(0,-196px)}}45.2%,100%{{opacity:0;transform:translate(0,-196px)}}}}
+.kill3{{animation:kill3 6s steps(1,end) infinite}}
+@keyframes kill3{{0%,60%{{opacity:1}}61%,92%{{opacity:0}}93%,100%{{opacity:1}}}}
+.shot3{{animation:shot3 6s linear infinite;opacity:0}}
+@keyframes shot3{{0%,55%{{opacity:0;transform:translate(0,0)}}55.2%{{opacity:1;transform:translate(0,0)}}60%{{opacity:1;transform:translate(0,-196px)}}60.2%,100%{{opacity:0;transform:translate(0,-196px)}}}}
+.kill4{{animation:kill4 6s steps(1,end) infinite}}
+@keyframes kill4{{0%,75%{{opacity:1}}76%,92%{{opacity:0}}93%,100%{{opacity:1}}}}
+.shot4{{animation:shot4 6s linear infinite;opacity:0}}
+@keyframes shot4{{0%,70%{{opacity:0;transform:translate(0,0)}}70.2%{{opacity:1;transform:translate(0,0)}}75%{{opacity:1;transform:translate(0,-196px)}}75.2%,100%{{opacity:0;transform:translate(0,-196px)}}}}
+.cannon{{animation:cannon 6s linear infinite}}
+@keyframes cannon{{0%{{transform:translateX(452px)}}7%{{transform:translateX(452px)}}22%{{transform:translateX(482px)}}37%{{transform:translateX(512px)}}52%{{transform:translateX(542px)}}67%{{transform:translateX(572px)}}92%{{transform:translateX(452px)}}100%{{transform:translateX(452px)}}}}
 .flash{{animation:flash 6s steps(2,end) infinite}}
 @keyframes flash{{0%,44%{{opacity:0}}45%{{opacity:1}}52%,100%{{opacity:0}}}}
 .spark{{animation:spark 6s steps(6,end) infinite}}
