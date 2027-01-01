@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" role="img" aria-label="Sabbir Ahmed, software engineer. Animated: a UFO crashes into the moon.">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120820"/><stop offset="1" stop-color="#2a0b3f"/></linearGradient>
-  <radialGradient id="dome" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#f0abfc"/><stop offset=".35" stop-color="#c026d3"/><stop offset="1" stop-color="#4c1d95"/></radialGradient>
-  <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b0b"/><stop offset="1" stop-color="#262626"/></linearGradient>
+  <radialGradient id="dome" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8c8c8c"/><stop offset="1" stop-color="#2a2a2a"/></radialGradient>
+  <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#e5e5e5"/><stop offset="1" stop-color="#a3a3a3"/></linearGradient>
   <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
   <filter id="hot" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
   <clipPath id="frame"><rect width="1000" height="280" rx="18"/></clipPath>
@@ -23,7 +23,7 @@
 </style>
 <rect width="1000" height="280" rx="18" fill="url(#bg)"/>
 <g clip-path="url(#frame)">
-  <ellipse class="glow" cx="500" cy="300" rx="430" ry="230" fill="#a21caf" filter="url(#soft)"/>
+  <ellipse class="glow" cx="500" cy="300" rx="430" ry="230" fill="#6b6b6b" filter="url(#soft)"/>
   <path d="M140 280 A360 250 0 0 1 860 280 Z" fill="url(#dome)"/>
   <circle class="crater" cx="230" cy="160" r="18"/>
   <circle class="crater" cx="770" cy="150" r="13"/>
@@ -32,40 +32,40 @@
   <circle class="crater" cx="728" cy="232" r="14"/>
   <path d="M140 280 A360 250 0 0 1 860 280" fill="none" stroke="url(#rim)" stroke-width="3" opacity=".8"/>
 </g>
-<circle cx="500" cy="62" r="30" fill="#120820" stroke="url(#rim)" stroke-width="3"/>
+<circle cx="500" cy="62" r="30" fill="#0b0b0b" stroke="url(#rim)" stroke-width="3"/>
 <image href="data:image/png;base64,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" x="476.0" y="45.0" width="48" height="34"/>
 <text x="500" y="164" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="56" fill="#fff" letter-spacing="2">SABBIR AHMED</text>
-<text x="500" y="198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#f5d0fe" letter-spacing="6">SOFTWARE ENGINEER</text>
+<text x="500" y="198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#e5e5e5" letter-spacing="6">SOFTWARE ENGINEER</text>
 <g>
   <g transform="translate(330 60)">
     <circle class="flash" cx="0" cy="0" r="22" fill="#fff" filter="url(#hot)"/>
-    <circle class="ring" cx="0" cy="0" r="10" fill="none" stroke="#f0abfc" stroke-width="3"/>
-    <circle class="spark" cx="0" cy="0" r="2.6" fill="#fde68a" style="--dx:-38px;--dy:-30px"/>
-    <circle class="spark" cx="0" cy="0" r="2.2" fill="#67e8f9" style="--dx:-10px;--dy:-44px"/>
-    <circle class="spark" cx="0" cy="0" r="2.6" fill="#f472b6" style="--dx:18px;--dy:-40px"/>
-    <circle class="spark" cx="0" cy="0" r="2.2" fill="#fde68a" style="--dx:40px;--dy:-22px"/>
-    <circle class="spark" cx="0" cy="0" r="2.6" fill="#67e8f9" style="--dx:46px;--dy:6px"/>
-    <circle class="spark" cx="0" cy="0" r="2.2" fill="#f472b6" style="--dx:30px;--dy:28px"/>
-    <circle class="spark" cx="0" cy="0" r="2.6" fill="#fde68a" style="--dx:-4px;--dy:34px"/>
-    <circle class="spark" cx="0" cy="0" r="2.2" fill="#67e8f9" style="--dx:-34px;--dy:26px"/>
-    <circle class="spark" cx="0" cy="0" r="2.6" fill="#f472b6" style="--dx:-50px;--dy:-4px"/>
-    <circle class="spark" cx="0" cy="0" r="2.2" fill="#fde68a" style="--dx:-20px;--dy:-20px"/>
+    <circle class="ring" cx="0" cy="0" r="10" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <circle class="spark" cx="0" cy="0" r="2.6" fill="#ffffff" style="--dx:-38px;--dy:-30px"/>
+    <circle class="spark" cx="0" cy="0" r="2.2" fill="#e5e5e5" style="--dx:-10px;--dy:-44px"/>
+    <circle class="spark" cx="0" cy="0" r="2.6" fill="#a3a3a3" style="--dx:18px;--dy:-40px"/>
+    <circle class="spark" cx="0" cy="0" r="2.2" fill="#ffffff" style="--dx:40px;--dy:-22px"/>
+    <circle class="spark" cx="0" cy="0" r="2.6" fill="#e5e5e5" style="--dx:46px;--dy:6px"/>
+    <circle class="spark" cx="0" cy="0" r="2.2" fill="#a3a3a3" style="--dx:30px;--dy:28px"/>
+    <circle class="spark" cx="0" cy="0" r="2.6" fill="#ffffff" style="--dx:-4px;--dy:34px"/>
+    <circle class="spark" cx="0" cy="0" r="2.2" fill="#e5e5e5" style="--dx:-34px;--dy:26px"/>
+    <circle class="spark" cx="0" cy="0" r="2.6" fill="#a3a3a3" style="--dx:-50px;--dy:-4px"/>
+    <circle class="spark" cx="0" cy="0" r="2.2" fill="#ffffff" style="--dx:-20px;--dy:-20px"/>
   </g>
   <g class="ufo">
-    <g stroke="#67e8f9" stroke-width="2" stroke-linecap="round" opacity=".6">
+    <g stroke="#e5e5e5" stroke-width="2" stroke-linecap="round" opacity=".6">
       <line x1="-44" y1="-6" x2="-20" y2="-6"/>
       <line x1="-56" y1="0" x2="-24" y2="0"/>
       <line x1="-44" y1="6" x2="-20" y2="6"/>
     </g>
-    <ellipse cx="0" cy="-6" rx="11" ry="8" fill="#67e8f9" opacity=".85"/>
-    <ellipse cx="0" cy="0" rx="26" ry="8" fill="#cbd5e1" stroke="#67e8f9" stroke-width="2"/>
-    <circle cx="-14" cy="3" r="2" fill="#f0abfc"/>
-    <circle cx="0" cy="5" r="2" fill="#f0abfc"/>
-    <circle cx="14" cy="3" r="2" fill="#f0abfc"/>
+    <ellipse cx="0" cy="-6" rx="11" ry="8" fill="#e5e5e5" opacity=".85"/>
+    <ellipse cx="0" cy="0" rx="26" ry="8" fill="#9ca3af" stroke="#e5e5e5" stroke-width="2"/>
+    <circle cx="-14" cy="3" r="2" fill="#ffffff"/>
+    <circle cx="0" cy="5" r="2" fill="#ffffff"/>
+    <circle cx="14" cy="3" r="2" fill="#ffffff"/>
   </g>
 </g>
 <g>
-  <path stroke="#67e8f9" stroke-width="2" fill="none" opacity=".55" d="M40 250 l30 -30 M56 250 l30 -30 M72 250 l30 -30"/>
-  <path stroke="#67e8f9" stroke-width="2" fill="none" opacity=".55" d="M870 250 l30 -30 M886 250 l30 -30 M902 250 l30 -30"/>
+  <path stroke="#e5e5e5" stroke-width="2" fill="none" opacity=".55" d="M40 250 l30 -30 M56 250 l30 -30 M72 250 l30 -30"/>
+  <path stroke="#e5e5e5" stroke-width="2" fill="none" opacity=".55" d="M870 250 l30 -30 M886 250 l30 -30 M902 250 l30 -30"/>
 </g>
 </svg>
