@@ -18,11 +18,13 @@
 
 ## 👋 About me
 
-I'm a **product-minded developer** working where **software, artificial intelligence and product development** meet. I like taking an idea from a simple concept to a working solution, especially one that solves a real problem.
+Hi, I'm **Sabbir Ahmed**, a **Software Engineer at Softrover**, where I build SaaS products.
 
-- 🌱 Currently exploring **AI, machine learning, computer vision and automation**
-- 🎓 Building tools for the **United International University** community
+Outside work, I build products and random tools, turn rough ideas into working shapes, and create simulations to explore them.
+
 - 📍 Based in **Dhaka, Bangladesh**
+
+---
 
 ## 🛠️ Tech stack
 
