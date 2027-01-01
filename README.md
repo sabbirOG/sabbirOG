@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=210&section=header&text=Sabbir%20Ahmed&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Product%20Builder%20%C2%B7%20Software%20%C2%B7%20AI&descSize=20&descAlignY=58" width="100%" alt="Sabbir Ahmed: Product Builder, Software, AI" />
 
-<img src="assets/portrait.svg" width="560" alt="Pixel portrait of Sabbir Ahmed" />
+<img src="assets/ascii-portrait.svg" width="560" alt="Text-character portrait of Sabbir Ahmed" />
 
 <br/>
 
