@@ -207,13 +207,14 @@ def stack():
     svg("stack", 1200, h, label, head + body)
 
 
-def linkedin():
-    b = panel(6, 6, 381, 78, YELLOW)
-    b += IMPACT.text("TEAM UP ON LINKEDIN \u25ba", 196, 59, 34, anchor="middle", max_w=345)
-    svg("linkedin", 400, 98, "Connect on LinkedIn", b)
+def button(file, text, fill, label):
+    b = panel(6, 6, 381, 78, fill)
+    b += IMPACT.text(text + " \u25ba", 196, 59, 34, anchor="middle", max_w=345)
+    svg(file, 400, 98, label, b)
 
 
 hero()
 chapters()
 stack()
-linkedin()
+button("website", "VISIT MY WEBSITE", BLUE, "Visit sabbirahmed.me")
+button("linkedin", "TEAM UP ON LINKEDIN", YELLOW, "Connect on LinkedIn")

@@ -8,6 +8,7 @@
 
 <img src="assets/stack.svg" width="100%" alt="Tech stack: Python, C++, C, Java, JavaScript, TypeScript, React, Next.js, Node.js, Express, Tailwind, PyTorch, TensorFlow, MySQL, PostgreSQL, MongoDB, Firebase, Supabase, Docker, Figma" />
 
-<a href="https://www.linkedin.com/in/sabbirahmedmunna"><img src="assets/linkedin.svg" width="32.5%" alt="Connect on LinkedIn" /></a>
+<a href="https://www.sabbirahmed.me"><img src="assets/website.svg" width="32.5%" alt="Visit sabbirahmed.me" /></a>
+<a href="https://www.linkedin.com/in/sabbirgg/"><img src="assets/linkedin.svg" width="32.5%" alt="Connect on LinkedIn" /></a>
 
 </div>
