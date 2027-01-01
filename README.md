@@ -37,7 +37,7 @@ Outside work, I build products and random tools, turn rough ideas into working s
   <tr>
     <td align="center"><b>Languages</b></td>
     <td>
-      <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&labelColor=F7DF1E&logo=javascript&logoColor=000000" alt="JavaScript" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&labelColor=3178C6&logo=typescript&logoColor=FFFFFF" alt="TypeScript" /> <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&labelColor=3776AB&logo=python&logoColor=FFFFFF" alt="Python" /> <img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&labelColor=00599C&logo=c&logoColor=FFFFFF" alt="C" /> <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&labelColor=00599C&logo=cplusplus&logoColor=FFFFFF" alt="C++" /> <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&labelColor=ED8B00&logo=openjdk&logoColor=FFFFFF" alt="Java" />
+      <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&labelColor=F7DF1E&logo=javascript&logoColor=000000" alt="JavaScript" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&labelColor=3178C6&logo=typescript&logoColor=FFFFFF" alt="TypeScript" /> <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&labelColor=3776AB&logo=python&logoColor=FFFFFF" alt="Python" /> <img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&labelColor=00599C&logo=c&logoColor=FFFFFF" alt="C" /> <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&labelColor=00599C&logo=cplusplus&logoColor=FFFFFF" alt="C++" /> <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&labelColor=ED8B00&logo=openjdk&logoColor=FFFFFF" alt="Java" /> <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&labelColor=000000&logo=rust&logoColor=FFFFFF" alt="Rust" />
     </td>
   </tr>
   <tr>
@@ -61,19 +61,13 @@ Outside work, I build products and random tools, turn rough ideas into working s
   <tr>
     <td align="center"><b>Platforms / Hosting</b></td>
     <td>
-      <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&labelColor=000000&logo=vercel&logoColor=FFFFFF" alt="Vercel" /> <img src="https://img.shields.io/badge/Netlify-0E1E25?style=for-the-badge&labelColor=0E1E25&logo=netlify&logoColor=00C7B7" alt="Netlify" /> <img src="https://img.shields.io/badge/Firebase-1E1E1E?style=for-the-badge&labelColor=1E1E1E&logo=firebase&logoColor=FFCA28" alt="Firebase" /> <img src="https://img.shields.io/badge/Railway-0B0D0E?style=for-the-badge&labelColor=0B0D0E&logo=railway&logoColor=FFFFFF" alt="Railway" /> <img src="https://img.shields.io/badge/Render-000000?style=for-the-badge&labelColor=000000&logo=render&logoColor=FFFFFF" alt="Render" /> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&labelColor=2496ED&logo=docker&logoColor=FFFFFF" alt="Docker" /> <img src="https://img.shields.io/badge/Linux-1E1E1E?style=for-the-badge&labelColor=1E1E1E&logo=linux&logoColor=FCC624" alt="Linux" />
+      <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&labelColor=000000&logo=vercel&logoColor=FFFFFF" alt="Vercel" /> <img src="https://img.shields.io/badge/Netlify-0E1E25?style=for-the-badge&labelColor=0E1E25&logo=netlify&logoColor=00C7B7" alt="Netlify" /> <img src="https://img.shields.io/badge/Firebase-1E1E1E?style=for-the-badge&labelColor=1E1E1E&logo=firebase&logoColor=FFCA28" alt="Firebase" /> <img src="https://img.shields.io/badge/Railway-0B0D0E?style=for-the-badge&labelColor=0B0D0E&logo=railway&logoColor=FFFFFF" alt="Railway" /> <img src="https://img.shields.io/badge/Render-000000?style=for-the-badge&labelColor=000000&logo=render&logoColor=FFFFFF" alt="Render" /> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&labelColor=2496ED&logo=docker&logoColor=FFFFFF" alt="Docker" /> <img src="https://img.shields.io/badge/Linux-1E1E1E?style=for-the-badge&labelColor=1E1E1E&logo=linux&logoColor=FCC624" alt="Linux" /> <img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&labelColor=F38020&logo=cloudflare&logoColor=FFFFFF" alt="Cloudflare" />
     </td>
   </tr>
   <tr>
     <td align="center"><b>Testing &amp; Accessibility</b></td>
     <td>
       <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&labelColor=6E9F18&logo=vitest&logoColor=FFFFFF" alt="Vitest" /> <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&labelColor=2EAD33&logo=playwright&logoColor=FFFFFF" alt="Playwright" /> <img src="https://img.shields.io/badge/axe--core-512DA8?style=for-the-badge&labelColor=512DA8" alt="axe-core" />
-    </td>
-  </tr>
-  <tr>
-    <td align="center"><b>Dev Tools &amp; CI/CD</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&labelColor=F69220&logo=pnpm&logoColor=FFFFFF" alt="pnpm" /> <img src="https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&labelColor=4B32C3&logo=eslint&logoColor=FFFFFF" alt="ESLint" /> <img src="https://img.shields.io/badge/Prettier-1A2B34?style=for-the-badge&labelColor=1A2B34&logo=prettier&logoColor=F7B93E" alt="Prettier" /> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&labelColor=2088FF&logo=githubactions&logoColor=FFFFFF" alt="GitHub Actions" />
     </td>
   </tr>
   <tr>
