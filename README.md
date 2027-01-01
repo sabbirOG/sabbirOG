@@ -9,8 +9,8 @@
 
 <br/>
 
-<a href="https://www.sabbirahmed.me"><img src="assets/btn-website.svg" height="60" alt="Website: sabbirahmed.me" /></a>
-<a href="https://www.linkedin.com/in/sabbirgg/"><img src="assets/btn-linkedin.svg" height="60" alt="LinkedIn" /></a>
+<a href="https://www.sabbirahmed.me"><img src="https://img.shields.io/badge/Website-sabbirahmed.me-818CF8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
+<a href="https://www.linkedin.com/in/sabbirgg/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
 <img src="https://komarev.com/ghpvc/?username=sabbirOG&style=for-the-badge&color=f472b6&label=VISITORS" alt="Profile visitors" />
 
 </div>
