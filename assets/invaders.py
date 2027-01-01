@@ -57,6 +57,8 @@ stops.append(f"90%{{transform:translateX({centre(cols[-1]) - 12:.1f}px)}}")
 stops.append(f"100%{{transform:translateX({centre(cols[0]) - 12:.1f}px)}}")
 css.append("@keyframes ship{" + "".join(stops) + "}")
 css.append(f".ship{{animation:ship {LOOP}s linear infinite}}")
+css.append("@keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.6)}}")
+css.append(".flame{transform-box:fill-box;transform-origin:top;animation:flick .25s ease-in-out infinite}")
 
 squares = []
 for c in cols:
@@ -74,7 +76,9 @@ stars = "".join(
 )
 ship = (
     f'<g class="ship"><g transform="translate(0 {ship_y})">'
-    '<path d="M0 -8 L10 10 L0 5 L-10 10 Z" fill="#60a5fa" stroke="#bfdbfe" stroke-width="1"/>'
+    '<path d="M0 -15 L3 -5 L5 -1 L13 5 L13 10 L6 8 L3 11 L-3 11 L-6 8 L-13 10 L-13 5 L-5 -1 L-3 -5 Z" fill="#60a5fa" stroke="#dbeafe" stroke-width="1" stroke-linejoin="round"/>'
+    '<ellipse cx="0" cy="-5" rx="2.6" ry="3.6" fill="#bae6fd"/>'
+    '<path class="flame" d="M-2.5 11 L0 19 L2.5 11 Z" fill="#fb923c"/>'
     "</g></g>"
 )
 
