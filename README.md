@@ -49,7 +49,6 @@ Outside work, I build products and random tools, turn rough ideas into working s
 <img src="https://streak-stats.demolab.com/?user=sabbirOG&theme=tokyonight&hide_border=true" width="80%" alt="Contribution streak" />
 
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=sabbirOG&theme=tokyo-night&hide_border=true&area=true" width="100%" alt="Contribution activity graph" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sabbirOG/sabbirOG/output/snake-dark.svg" />
