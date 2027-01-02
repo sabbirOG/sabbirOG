@@ -29,19 +29,39 @@ stars = "".join(
     for _ in range(90)
 )
 
-# pixel galaxy: two spiral arms
+# pixel galaxy: two spiral arms, pre-drawn as frames so it spins with crisp pixels
 GX, GY = 640, 140
-gal = []
-for arm in range(2):
-    for i in range(340):
-        t = i / 340
-        ang = t * 4.2 * math.pi + arm * math.pi
-        rad = 8 + t * 110
-        x = GX + rad * math.cos(ang) + rng.gauss(0, 5 * (0.3 + t))
-        y = GY + rad * math.sin(ang) * 0.45 + rng.gauss(0, 3 * (0.3 + t))
-        col = rng.choice([CREAM, PEACH, "#ffffff"]) if t < 0.6 else rng.choice([PEACH, "#6b7a99"])
-        gal.append(px(round(x / 4) * 4, round(y / 4) * 4, 4, col, extra=f' opacity="{max(0.25, 0.95 - t * 0.6):.2f}"'))
-galaxy = "".join(gal) + px(GX - 8, GY - 8, 16, CREAM, extra=' opacity=".9"')
+FRAMES, SPIN = 24, 6.0  # half a turn (the two arms match) every SPIN seconds
+arm_points = []
+for i in range(260):
+    t = i / 260
+    col = rng.choice([CREAM, PEACH, "#ffffff"]) if t < 0.6 else rng.choice([PEACH, "#6b7a99"])
+    arm_points.append((
+        t * 4.2 * math.pi, 8 + t * 110,
+        rng.gauss(0, 5 * (0.3 + t)), rng.gauss(0, 5 * (0.3 + t)),
+        col, round(max(0.25, 0.95 - t * 0.6), 1),
+    ))
+
+def galaxy_frame(turn):
+    layers = {}
+    for arm in (0, math.pi):
+        for ang, rad, jx, jy, col, op in arm_points:
+            u = rad * math.cos(ang) + jx
+            v = rad * math.sin(ang) + jy
+            c, n = math.cos(turn + arm), math.sin(turn + arm)
+            x = round((GX + u * c - v * n) / 4) * 4
+            y = round((GY + (u * n + v * c) * 0.45) / 4) * 4
+            layers.setdefault((col, op), set()).add((x, y))
+    return "".join(
+        f'<path fill="{col}" opacity="{op}" d="' + "".join(f"M{x} {y}h4v4h-4z" for x, y in sorted(pts)) + '"/>'
+        for (col, op), pts in layers.items()
+    )
+
+galaxy = "".join(
+    f'<g class="gf{" gf0" if k == 0 else ""}" style="animation-delay:-{((FRAMES - k) % FRAMES) * SPIN / FRAMES:.3f}s">'
+    + galaxy_frame(math.pi * k / FRAMES) + "</g>"
+    for k in range(FRAMES)
+) + px(GX - 8, GY - 8, 16, CREAM, extra=' opacity=".9"')
 
 # pixel Earth
 MX, MY, MR, B = 846, 96, 10, 6
@@ -258,6 +278,8 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="im
 @keyframes shot4{{0%,70%{{opacity:0;transform:translate(0,0)}}70.2%{{opacity:1;transform:translate(0,0)}}75%{{opacity:1;transform:translate(0,-196px)}}75.2%,100%{{opacity:0;transform:translate(0,-196px)}}}}
 .cannon{{animation:cannon 6s linear infinite}}
 @keyframes cannon{{0%{{transform:translateX(452px)}}7%{{transform:translateX(452px)}}22%{{transform:translateX(482px)}}37%{{transform:translateX(512px)}}52%{{transform:translateX(542px)}}67%{{transform:translateX(572px)}}92%{{transform:translateX(452px)}}100%{{transform:translateX(452px)}}}}
+.gf{{opacity:0;animation:gf 6s steps(1,end) infinite}}
+@keyframes gf{{0%{{opacity:1}}4.1667%,100%{{opacity:0}}}}
 .flash{{animation:flash 6s steps(2,end) infinite}}
 @keyframes flash{{0%,44%{{opacity:0}}45%{{opacity:1}}52%,100%{{opacity:0}}}}
 .spark{{animation:spark 6s steps(6,end) infinite}}
@@ -266,7 +288,7 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="im
 @keyframes lava{{0%,44%{{opacity:0;transform:translate(0,0)}}45%{{opacity:1;transform:translate(0,0)}}60%{{opacity:1;transform:translate(var(--dx),var(--dy))}}88%{{opacity:.9;transform:translate(var(--dx),var(--fall))}}94%,100%{{opacity:0;transform:translate(var(--dx),var(--fall))}}}}
 .smoke{{animation:smoke 6s ease-out infinite;opacity:0}}
 @keyframes smoke{{0%,45%{{opacity:0;transform:translate(0,0) scale(.5)}}50%{{opacity:.7}}90%{{opacity:0;transform:translate(var(--dx),var(--dy)) scale(2.5)}}100%{{opacity:0}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.rocket,.flash,.spark,.lava,.smoke,.crack{{opacity:0}}}}
+@media (prefers-reduced-motion:reduce){{.gf0{{opacity:1}}*{{animation:none!important}}.rocket,.flash,.spark,.lava,.smoke,.crack{{opacity:0}}}}
 </style>
 <g clip-path="url(#frame)" shape-rendering="crispEdges">
   <rect width="{W}" height="{H}" fill="url(#sky)"/>
