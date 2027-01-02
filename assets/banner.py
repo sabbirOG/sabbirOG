@@ -30,7 +30,7 @@ stars = "".join(
 )
 
 # pixel galaxy: two spiral arms, pre-drawn as frames so it spins with crisp pixels
-GX, GY = 640, 140
+GX, GY = 716, 188
 FRAMES, SPIN = 24, 6.0  # half a turn (the two arms match) every SPIN seconds
 arm_points = []
 for i in range(260):
